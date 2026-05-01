@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Eight Planets – BigPlanetarium</title>
+  <meta name="description" content="Explore all eight planets of our Solar System — from tiny Mercury to distant Neptune." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="stars-bg" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="../index.html" class="nav-logo" aria-label="BigPlanetarium Home">Big<span>Planetarium</span></a>
+  <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" onclick="toggleNav(this)">☰ Menu</button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="milkyway.html">Milky Way</a></li>
+    <li><a href="planets.html" aria-current="page">Planets</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="../index.html">Home</a></li>
+  </ul>
+</nav>
+
+<main id="main-content" class="page">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="planets-page-title">
+    <div class="page-hero-inner">
+      <p class="section-label">Solar System</p>
+      <h1 class="page-hero-title" id="planets-page-title">The <span class="gold">Eight Planets</span></h1>
+      <p class="page-hero-sub">From scorching Mercury to the frozen winds of Neptune — every planet is a world of its own.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section aria-labelledby="planets-intro-title">
+    <div class="section">
+      <p class="section-label">Introduction</p>
+      <h2 class="section-title" id="planets-intro-title">Our <span class="gold">Solar System</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="max-width:720px; opacity:0.85; margin-bottom:1rem;">Our Solar System formed about <strong>4.6 billion years ago</strong> from a giant cloud of gas and dust. As the cloud collapsed under gravity, the Sun formed at the centre, and the remaining material clumped together to form the planets, moons, asteroids, and comets we know today.</p>
+      <p style="max-width:720px; opacity:0.85;">There are <strong>eight officially recognised planets</strong>, divided into four rocky inner planets and four large outer planets (two gas giants and two ice giants).</p>
+    </div>
+  </section>
+
+  <!-- ROCKY PLANETS -->
+  <section aria-labelledby="rocky-title" style="background:linear-gradient(180deg, var(--space-black) 0%, var(--deep-navy) 100%); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Inner Solar System</p>
+      <h2 class="section-title" id="rocky-title">Rocky <span class="gold">Planets</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="opacity:0.75; margin-bottom:2.5rem; max-width:620px;">The four inner planets are small, dense, and made mostly of rock and metal. They orbit close to the Sun and have few or no moons.</p>
+
+      <div class="full-planet-grid" role="list" aria-label="Rocky planets">
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #d0c8c0, #908070 50%, #504840);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Mercury</h3>
+              <span class="planet-tag">Rocky Planet · 1st from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The smallest planet and the closest to the Sun. Mercury has almost no atmosphere, so temperatures swing wildly — from 430°C in the day to −180°C at night. A year on Mercury lasts only 88 Earth days.</p>
+          <div class="fpc-stats" role="list" aria-label="Mercury statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">4,879 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">88 days</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">0</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">430°C</span><span class="fpc-stat-lbl">Max Temp</span></div>
+          </div>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #ffe8a0, #d4a030 50%, #a07020);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Venus</h3>
+              <span class="planet-tag">Rocky Planet · 2nd from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The hottest planet in the Solar System, despite not being the closest to the Sun. Venus has a thick atmosphere of carbon dioxide that traps heat — a runaway greenhouse effect — keeping the surface at a scorching 465°C.</p>
+          <div class="fpc-stats" role="list" aria-label="Venus statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">12,104 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">225 days</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">0</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">465°C</span><span class="fpc-stat-lbl">Surface Temp</span></div>
+          </div>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0" style="border-color: rgba(0,229,204,0.3);">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #80e8ff, #1a80b0 50%, #0a3060);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name" style="color:var(--galaxy-teal);">Earth</h3>
+              <span class="planet-tag" style="background:rgba(0,229,204,0.12);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.3);">Our Home · 3rd from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The only planet known to support life. Earth has liquid water on its surface, a protective magnetic field, and an atmosphere rich in oxygen. It is the largest of the four rocky planets.</p>
+          <div class="fpc-stats" role="list" aria-label="Earth statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">12,742 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">365.25 days</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">1</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">15°C avg</span><span class="fpc-stat-lbl">Surface Temp</span></div>
+          </div>
+          <a href="earth.html" class="btn btn-outline" style="margin-top:1rem; font-size:0.75rem; padding:0.6rem 1.4rem;">Learn more about Earth →</a>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #ff9955, #c03010 50%, #801000);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Mars</h3>
+              <span class="planet-tag">Rocky Planet · 4th from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The Red Planet gets its colour from iron oxide (rust) on its surface. Mars has the tallest volcano in the Solar System — Olympus Mons — and a huge canyon system called Valles Marineris. Scientists are currently exploring it with robotic rovers.</p>
+          <div class="fpc-stats" role="list" aria-label="Mars statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">6,779 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">687 days</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">2</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">−60°C avg</span><span class="fpc-stat-lbl">Surface Temp</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GAS & ICE GIANTS -->
+  <section aria-labelledby="giants-title" style="border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Outer Solar System</p>
+      <h2 class="section-title" id="giants-title">Gas &amp; Ice <span class="gold">Giants</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="opacity:0.75; margin-bottom:2.5rem; max-width:620px;">The four outer planets are enormous compared to the rocky inner planets. They have no solid surface and are mostly made of gas or ice. They also have large systems of rings and moons.</p>
+
+      <div class="full-planet-grid" role="list" aria-label="Gas and ice giant planets">
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #ffd080, #c08040 40%, #904800); box-shadow: 0 0 30px rgba(255,160,60,0.25);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Jupiter</h3>
+              <span class="planet-tag" style="background:rgba(255,123,46,0.12);color:var(--planet-orange);border-color:rgba(255,123,46,0.25);">Gas Giant · 5th from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The largest planet — so large that all other planets could fit inside it. Jupiter's most famous feature is the Great Red Spot, a storm that has been raging for hundreds of years and is wider than Earth. It has at least 95 known moons.</p>
+          <div class="fpc-stats" role="list" aria-label="Jupiter statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">139,820 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">11.9 years</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">95+</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">−110°C</span><span class="fpc-stat-lbl">Cloud Temp</span></div>
+          </div>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #fff0c0, #c0a040 50%, #806020); box-shadow: 0 0 30px rgba(200,160,60,0.2);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Saturn</h3>
+              <span class="planet-tag" style="background:rgba(255,123,46,0.12);color:var(--planet-orange);border-color:rgba(255,123,46,0.25);">Gas Giant · 6th from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">Famous for its stunning ring system, made of billions of pieces of ice and rock ranging from tiny grains to house-sized chunks. Saturn is the least dense planet — it would float in water! It has over 140 confirmed moons, more than any other planet.</p>
+          <div class="fpc-stats" role="list" aria-label="Saturn statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">116,460 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">29.5 years</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">140+</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">−140°C</span><span class="fpc-stat-lbl">Cloud Temp</span></div>
+          </div>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #c0f0f8, #4090a0 50%, #205060); box-shadow: 0 0 30px rgba(60,180,200,0.2);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Uranus</h3>
+              <span class="planet-tag" style="background:rgba(0,229,204,0.06);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.15);">Ice Giant · 7th from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">Uranus is unique because it rotates on its side, with its axis tilted at about 98 degrees. This means its poles experience 42 years of continuous sunlight followed by 42 years of darkness. It has 13 known rings and 28 moons.</p>
+          <div class="fpc-stats" role="list" aria-label="Uranus statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">50,724 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">84 years</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">28</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">−195°C</span><span class="fpc-stat-lbl">Min Temp</span></div>
+          </div>
+        </article>
+
+        <article class="full-planet-card" role="listitem" tabindex="0">
+          <div class="fpc-header">
+            <div class="fpc-sphere" style="background: radial-gradient(ellipse at 35% 30%, #8090ff, #2030c0 50%, #101060); box-shadow: 0 0 30px rgba(60,80,220,0.25);" aria-hidden="true"></div>
+            <div>
+              <h3 class="fpc-name">Neptune</h3>
+              <span class="planet-tag" style="background:rgba(0,229,204,0.06);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.15);">Ice Giant · 8th from Sun</span>
+            </div>
+          </div>
+          <p class="fpc-desc">The windiest planet in the Solar System, with storms reaching speeds of over 2,000 km/h. Neptune is so far from the Sun that it takes 165 Earth years to complete a single orbit. It was the first planet found through mathematical prediction before it was observed.</p>
+          <div class="fpc-stats" role="list" aria-label="Neptune statistics">
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">49,244 km</span><span class="fpc-stat-lbl">Diameter</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">165 years</span><span class="fpc-stat-lbl">Year Length</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">16</span><span class="fpc-stat-lbl">Moons</span></div>
+            <div class="fpc-stat" role="listitem"><span class="fpc-stat-val">−200°C</span><span class="fpc-stat-lbl">Min Temp</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section aria-labelledby="planets-video-title" style="background:var(--deep-navy); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Watch & Learn</p>
+      <h2 class="section-title" id="planets-video-title">Tour the <span class="gold">Solar System</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <figure style="max-width:760px;">
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/libKVRa01L8"
+            title="NASA video: A tour of the Solar System including all eight planets and the Sun"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"
+          ></iframe>
+        </div>
+        <figcaption style="margin-top:0.75rem; font-size:0.8rem; opacity:0.6;">NASA: Tour of the Solar System</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav-btns">
+    <a href="milkyway.html" class="btn btn-outline">← The Milky Way</a>
+    <a href="earth.html" class="btn btn-primary">Earth Spotlight →</a>
+  </div>
+
+</main>
+
+<footer role="contentinfo">
+  <p>🪐 <strong>BigPlanetarium</strong> — Bristol, UK</p>
+  <p style="margin-top:0.5rem;">Space is for everyone. Explore with curiosity.</p>
+</footer>
+
+<script>
+  function toggleNav(btn) {
+    const menu = document.getElementById('nav-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

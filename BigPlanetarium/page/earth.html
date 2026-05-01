@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth – BigPlanetarium</title>
+  <meta name="description" content="Learn everything about Earth — the Blue Marble. Discover its structure, atmosphere, oceans, and what makes it unique in the Solar System." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="stars-bg" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="../index.html" class="nav-logo" aria-label="BigPlanetarium Home">Big<span>Planetarium</span></a>
+  <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" onclick="toggleNav(this)">☰ Menu</button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="milkyway.html">Milky Way</a></li>
+    <li><a href="planets.html">Planets</a></li>
+    <li><a href="earth.html" aria-current="page">Earth</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="../index.html">Home</a></li>
+  </ul>
+</nav>
+
+<main id="main-content" class="page">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="earth-page-title" style="border-top: 3px solid var(--galaxy-teal);">
+    <div class="page-hero-inner">
+      <p class="section-label">Planet Spotlight</p>
+      <h1 class="page-hero-title" id="earth-page-title"><span style="color:var(--galaxy-teal);">Earth</span> — Our Blue Marble</h1>
+      <p class="page-hero-sub">The only known planet in the universe to harbour life — and our home.</p>
+    </div>
+  </section>
+
+  <!-- EARTH OVERVIEW -->
+  <section aria-labelledby="earth-overview-title">
+    <div class="section">
+      <div class="earth-layout">
+
+        <aside class="earth-visual" aria-label="Visual representation of Earth">
+          <div class="earth-sphere" role="img" aria-label="Illustrated sphere of Earth showing blue oceans and white cloud patterns">
+            <div class="earth-cloud" aria-hidden="true"></div>
+          </div>
+          <div class="earth-stats" role="list" aria-label="Earth key statistics">
+            <div class="stat-pill" role="listitem"><div class="val">12,742 km</div><div class="lbl">Diameter</div></div>
+            <div class="stat-pill" role="listitem"><div class="val">365.25 days</div><div class="lbl">Year Length</div></div>
+            <div class="stat-pill" role="listitem"><div class="val">1 Moon</div><div class="lbl">Natural Satellites</div></div>
+            <div class="stat-pill" role="listitem"><div class="val">15°C avg</div><div class="lbl">Surface Temp</div></div>
+            <div class="stat-pill" role="listitem"><div class="val">71%</div><div class="lbl">Surface Water</div></div>
+            <div class="stat-pill" role="listitem"><div class="val">3rd</div><div class="lbl">From the Sun</div></div>
+          </div>
+        </aside>
+
+        <div class="earth-content">
+          <p class="section-label">Overview</p>
+          <h2 id="earth-overview-title"><span class="teal">Earth</span> at a Glance</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p>Earth is the <strong>third planet from the Sun</strong> and the largest of the four rocky (terrestrial) planets. It formed approximately <strong>4.5 billion years ago</strong>, and life appeared on its surface within a billion years of its formation.</p>
+          <p>Earth is the <strong>densest planet</strong> in the Solar System. Its interior consists of a solid iron inner core, a liquid outer core, a viscous mantle, and a thin rocky crust on which we live.</p>
+          <p>Unlike any other planet we know of, Earth has liquid water on its surface, a protective ozone layer, active plate tectonics, and a large stabilising Moon — all factors that contribute to making it habitable for life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARTH IMAGE -->
+  <section aria-labelledby="earth-photo-title" style="background: linear-gradient(180deg, var(--space-black) 0%, var(--deep-navy) 100%); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">As Seen from Space</p>
+      <h2 class="section-title" id="earth-photo-title">The <span class="gold">Blue Marble</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="mw-grid">
+        <figure class="mw-image-wrapper">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/600px-The_Earth_seen_from_Apollo_17.jpg"
+            alt="The iconic Blue Marble photograph taken by Apollo 17 astronauts in 1972, showing Earth as a full globe with swirling white clouds over blue oceans and the brown-green African continent"
+            loading="lazy"
+            width="500" height="500"
+            style="border: 1px solid rgba(0,229,204,0.2);"
+          />
+          <figcaption class="mw-image-caption">The Blue Marble — taken by Apollo 17 astronauts, 7 December 1972. Credit: NASA (Public Domain)</figcaption>
+        </figure>
+        <div>
+          <p>This famous photograph, nicknamed <em>The Blue Marble</em>, was taken by the crew of Apollo 17 on their way to the Moon in 1972. It is one of the most reproduced photographs in history.</p>
+          <br>
+          <p>From space, Earth appears brilliantly blue because of its vast oceans, and swirled with white clouds. The African continent and the Arabian Peninsula are clearly visible.</p>
+          <br>
+          <p>Seeing Earth from space changed how humans think about our planet — a fragile, isolated sphere of life in the vast darkness of space. This perspective is sometimes called the <strong>Overview Effect</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATMOSPHERE -->
+  <section aria-labelledby="atmo-title" style="border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">The Air We Breathe</p>
+      <h2 class="section-title" id="atmo-title">Earth's <span class="gold">Atmosphere</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="big-facts-grid" role="list" aria-label="Layers of Earth's atmosphere">
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🌱</div>
+          <div class="bfc-value">Troposphere</div>
+          <div class="bfc-label">0 – 12 km</div>
+          <p class="bfc-desc">The lowest layer where all weather occurs. Contains 75% of the atmosphere's mass. This is the air we breathe every day.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🛡️</div>
+          <div class="bfc-value">Stratosphere</div>
+          <div class="bfc-label">12 – 50 km</div>
+          <p class="bfc-desc">Contains the ozone layer which absorbs harmful ultraviolet radiation from the Sun, protecting all life on Earth's surface.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🌡️</div>
+          <div class="bfc-value">Mesosphere</div>
+          <div class="bfc-label">50 – 85 km</div>
+          <p class="bfc-desc">The coldest layer of the atmosphere. This is where most meteors burn up when they enter Earth's atmosphere — creating shooting stars!</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🔆</div>
+          <div class="bfc-value">Thermosphere</div>
+          <div class="bfc-label">85 – 600 km</div>
+          <p class="bfc-desc">Temperatures rise dramatically here due to solar radiation. The International Space Station orbits in this layer. The Northern Lights occur here.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🌌</div>
+          <div class="bfc-value">Exosphere</div>
+          <div class="bfc-label">600+ km</div>
+          <p class="bfc-desc">The outermost layer where the atmosphere gradually fades into outer space. Molecules are so spread out that collisions are very rare.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🧪</div>
+          <div class="bfc-value">78% N₂, 21% O₂</div>
+          <div class="bfc-label">Composition</div>
+          <p class="bfc-desc">Earth's atmosphere is mainly nitrogen and oxygen, with traces of argon, carbon dioxide, and other gases. This unique mix supports life as we know it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN FACTS -->
+  <section aria-labelledby="earth-facts-title" style="background:var(--deep-navy); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Did You Know?</p>
+      <h2 class="section-title" id="earth-facts-title">Earth <span class="gold">Fun Facts</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="structure-list" role="list" aria-label="Fun facts about Earth">
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">🌍</div>
+          <div>
+            <h3>Not Named After a God</h3>
+            <p>Earth is the only planet in our Solar System that is NOT named after a Roman or Greek deity. The name "Earth" comes from Old English and Germanic words meaning "ground" or "soil".</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">⏱️</div>
+          <div>
+            <h3>A Day is Not Exactly 24 Hours</h3>
+            <p>One full rotation of Earth actually takes 23 hours, 56 minutes, and 4 seconds — called a sidereal day. We use 24 hours as a convenient approximation.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">🌕</div>
+          <div>
+            <h3>The Moon is Drifting Away</h3>
+            <p>Every year, the Moon moves approximately 3.8 cm further away from Earth. When the Moon first formed, it was about 25 times closer than it is today.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">🧲</div>
+          <div>
+            <h3>A Built-in Shield</h3>
+            <p>Earth's liquid outer core generates a powerful magnetic field that extends far into space, deflecting harmful solar wind particles and protecting life on the surface.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">⛰️</div>
+          <div>
+            <h3>The Tallest Mountain Depends on How You Measure</h3>
+            <p>While Mount Everest is the highest point above sea level at 8,849 m, Mauna Kea in Hawaii is the tallest mountain when measured from its base on the ocean floor — over 10,000 m total.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">🌊</div>
+          <div>
+            <h3>Most of the Ocean is Unexplored</h3>
+            <p>More than 80% of Earth's oceans remain unmapped and unexplored. We actually know more about the surface of the Moon than we do about the deep ocean floor.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav-btns">
+    <a href="planets.html" class="btn btn-outline">← All Planets</a>
+    <a href="quiz.html" class="btn btn-primary">Take the Quiz →</a>
+  </div>
+
+</main>
+
+<footer role="contentinfo">
+  <p>🪐 <strong>BigPlanetarium</strong> — Bristol, UK</p>
+  <p style="margin-top:0.5rem;">Space is for everyone. Explore with curiosity.</p>
+</footer>
+
+<script>
+  function toggleNav(btn) {
+    const menu = document.getElementById('nav-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

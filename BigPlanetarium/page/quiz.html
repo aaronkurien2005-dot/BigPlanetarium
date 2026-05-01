@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Quiz – BigPlanetarium</title>
+  <meta name="description" content="Test your knowledge about the Milky Way, the planets and outer space with our fun interactive quiz!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="stars-bg" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="../index.html" class="nav-logo" aria-label="BigPlanetarium Home">Big<span>Planetarium</span></a>
+  <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" onclick="toggleNav(this)">☰ Menu</button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="milkyway.html">Milky Way</a></li>
+    <li><a href="planets.html">Planets</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="quiz.html" aria-current="page">Quiz</a></li>
+    <li><a href="../index.html">Home</a></li>
+  </ul>
+</nav>
+
+<main id="main-content" class="page">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="quiz-page-title">
+    <div class="page-hero-inner">
+      <p class="section-label">Test Yourself</p>
+      <h1 class="page-hero-title" id="quiz-page-title">Space <span class="gold">Quiz</span></h1>
+      <p class="page-hero-sub">10 questions. How much do you know about the Milky Way and our Solar System?</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section aria-labelledby="quiz-section-title">
+    <div class="section">
+      <p class="section-label">Interactive Quiz</p>
+      <h2 class="section-title" id="quiz-section-title">Can You <span class="gold">Answer These?</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="opacity:0.75; margin-bottom:2rem;">Read each question carefully, then pick your answer. You'll get instant feedback and learn the explanation — even if you get it wrong!</p>
+
+      <div class="quiz-box" role="region" aria-label="Interactive space quiz" aria-live="polite">
+        <div class="quiz-score" id="quiz-score" aria-live="polite">Question 1 of 10</div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+          <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+        </div>
+        <p class="quiz-question" id="quiz-question" aria-live="polite"></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+        <div class="quiz-feedback" id="quiz-feedback" role="alert" aria-live="assertive"></div>
+        <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none;">Next Question →</button>
+        <div id="quiz-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE MORE -->
+  <section aria-labelledby="explore-title" style="background:var(--deep-navy); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Keep Learning</p>
+      <h2 class="section-title" id="explore-title">Want to <span class="gold">Learn More?</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="opacity:0.75; margin-bottom:2rem;">Go back and revisit any of our pages to brush up before trying the quiz again!</p>
+      <div class="btn-group" style="justify-content:flex-start;">
+        <a href="milkyway.html" class="btn btn-outline">🌌 The Milky Way</a>
+        <a href="planets.html" class="btn btn-outline">🪐 The Planets</a>
+        <a href="earth.html" class="btn btn-outline">🌍 Earth</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav-btns">
+    <a href="earth.html" class="btn btn-outline">← Earth</a>
+    <a href="../index.html" class="btn btn-primary">Back to Home →</a>
+  </div>
+
+</main>
+
+<footer role="contentinfo">
+  <p>🪐 <strong>BigPlanetarium</strong> — Bristol, UK</p>
+  <p style="margin-top:0.5rem;">Space is for everyone. Explore with curiosity.</p>
+</footer>
+
+<script>
+  // ---- Nav Toggle ----
+  function toggleNav(btn) {
+    const menu = document.getElementById('nav-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+
+  // ---- Extended Quiz Data (10 Questions) ----
+  const questions = [
+    {
+      q: "What shape is the Milky Way galaxy?",
+      options: ["Elliptical", "Irregular", "Barred Spiral", "Circular Disc"],
+      answer: 2,
+      explanation: "The Milky Way is a barred spiral galaxy — it has a central bar-shaped region with spiral arms extending outward."
+    },
+    {
+      q: "Approximately how many stars are in the Milky Way?",
+      options: ["Around 1 million", "Around 1 billion", "100 to 400 billion", "1 trillion"],
+      answer: 2,
+      explanation: "Scientists estimate the Milky Way contains between 100 and 400 billion stars — though the exact number is hard to count!"
+    },
+    {
+      q: "What is the name of the supermassive black hole at the centre of the Milky Way?",
+      options: ["Cygnus X-1", "Sagittarius A*", "M87*", "V616 Mon"],
+      answer: 1,
+      explanation: "Sagittarius A* sits at the centre of our galaxy with a mass about 4 million times greater than our Sun."
+    },
+    {
+      q: "Which planet has the most moons in our Solar System?",
+      options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+      answer: 1,
+      explanation: "Saturn holds the current record with over 140 confirmed moons — more than any other planet in our Solar System."
+    },
+    {
+      q: "What percentage of Earth's surface is covered by water?",
+      options: ["About 50%", "About 60%", "About 71%", "About 85%"],
+      answer: 2,
+      explanation: "Roughly 71% of Earth's surface is covered with water, which is why it appears blue from space."
+    },
+    {
+      q: "Which planet is the hottest in the Solar System?",
+      options: ["Mercury", "Venus", "Mars", "Jupiter"],
+      answer: 1,
+      explanation: "Venus is the hottest planet at around 465°C. Despite Mercury being closer to the Sun, Venus's thick CO₂ atmosphere traps heat."
+    },
+    {
+      q: "How long does it take Earth to orbit the Sun?",
+      options: ["24 hours", "30 days", "365.25 days", "400 days"],
+      answer: 2,
+      explanation: "Earth takes 365.25 days (one year) to complete one full orbit around the Sun. The extra 0.25 days is why we have a leap year every 4 years."
+    },
+    {
+      q: "What is the largest planet in our Solar System?",
+      options: ["Saturn", "Neptune", "Uranus", "Jupiter"],
+      answer: 3,
+      explanation: "Jupiter is the largest planet — so large that all other planets in our Solar System could fit inside it with room to spare!"
+    },
+    {
+      q: "Which planet rotates on its side with an axial tilt of about 98 degrees?",
+      options: ["Neptune", "Saturn", "Uranus", "Mars"],
+      answer: 2,
+      explanation: "Uranus has an extreme axial tilt of about 98 degrees, meaning it effectively rolls around the Sun on its side."
+    },
+    {
+      q: "Our Solar System is located in which arm of the Milky Way?",
+      options: ["Perseus Arm", "Sagittarius Arm", "Norma Arm", "Orion Arm"],
+      answer: 3,
+      explanation: "Our Solar System sits in the Orion Arm (also called the Orion Spur), a smaller spiral arm located between the Perseus and Sagittarius Arms."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function loadQuestion() {
+    const q = questions[current];
+    answered = false;
+    document.getElementById('quiz-question').textContent = q.q;
+    document.getElementById('quiz-score').textContent = `Question ${current + 1} of ${questions.length}`;
+    document.getElementById('quiz-progress').style.width = `${(current / questions.length) * 100}%`;
+    document.getElementById('quiz-next').style.display = 'none';
+    const fb = document.getElementById('quiz-feedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+    const opts = document.getElementById('quiz-options');
+    opts.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.setAttribute('aria-label', `Option ${i + 1}: ${opt}`);
+      btn.onclick = () => selectAnswer(i, btn);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(index, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const fb = document.getElementById('quiz-feedback');
+    const allBtns = document.querySelectorAll('.quiz-option');
+    allBtns.forEach(b => b.disabled = true);
+    if (index === q.answer) {
+      score++;
+      btn.classList.add('correct');
+      fb.textContent = '✅ Correct! ' + q.explanation;
+      fb.className = 'quiz-feedback show correct';
+    } else {
+      btn.classList.add('wrong');
+      allBtns[q.answer].classList.add('correct');
+      fb.textContent = '❌ Not quite! ' + q.explanation;
+      fb.className = 'quiz-feedback show wrong';
+    }
+    if (current < questions.length - 1) {
+      document.getElementById('quiz-next').style.display = 'inline-block';
+    } else {
+      showResult();
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    loadQuestion();
+  }
+
+  function showResult() {
+    const result = document.getElementById('quiz-result');
+    const pct = Math.round((score / questions.length) * 100);
+    document.getElementById('quiz-progress').style.width = '100%';
+    document.getElementById('quiz-next').style.display = 'none';
+    let msg = '';
+    if (pct === 100) msg = "🌟 Perfect! You're a true space explorer!";
+    else if (pct >= 80) msg = "🚀 Excellent! You really know your space facts!";
+    else if (pct >= 60) msg = "🪐 Great job! You've got solid space knowledge!";
+    else if (pct >= 40) msg = "🌙 Good try! A bit more reading and you'll ace it!";
+    else msg = "☁️ Keep exploring — go back and read the pages then try again!";
+    result.innerHTML = `
+      <div style="margin-top:1.5rem; padding:2rem; background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.25); border-radius:12px; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:3rem; color:var(--cosmic-gold); font-weight:900;">${score}/${questions.length}</div>
+        <div style="font-size:1rem; margin:0.75rem 0 1.5rem; opacity:0.85;">${msg}</div>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="restartQuiz()" aria-label="Restart the quiz from the beginning">Try Again</button>
+          <a href="../index.html" class="btn btn-primary">Back to Home</a>
+        </div>
+      </div>`;
+  }
+
+  function restartQuiz() {
+    current = 0;
+    score = 0;
+    document.getElementById('quiz-result').innerHTML = '';
+    loadQuestion();
+  }
+
+  loadQuestion();
+</script>
+</body>
+</html>

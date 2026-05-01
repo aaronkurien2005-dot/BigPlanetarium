@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Milky Way – BigPlanetarium</title>
+  <meta name="description" content="Learn all about the Milky Way galaxy — our cosmic home. Discover its structure, size, age, and secrets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="stars-bg" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="../index.html" class="nav-logo" aria-label="BigPlanetarium Home">Big<span>Planetarium</span></a>
+  <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" onclick="toggleNav(this)">☰ Menu</button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="milkyway.html" aria-current="page">Milky Way</a></li>
+    <li><a href="planets.html">Planets</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="../index.html">Home</a></li>
+  </ul>
+</nav>
+
+<main id="main-content" class="page">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" aria-labelledby="page-hero-title">
+    <div class="page-hero-inner">
+      <p class="section-label">Our Home Galaxy</p>
+      <h1 class="page-hero-title" id="page-hero-title">The <span class="gold">Milky Way</span></h1>
+      <p class="page-hero-sub">A vast barred spiral galaxy stretching 100,000 light-years across — and we live inside it.</p>
+    </div>
+  </section>
+
+  <!-- WHAT IS THE MILKY WAY -->
+  <section aria-labelledby="what-title">
+    <div class="section">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title" id="what-title">What Is the <span class="gold">Milky Way?</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="mw-grid">
+        <div>
+          <p>The Milky Way is our home galaxy — a huge collection of stars, gas, dust, and dark matter all held together by gravity. It is classified as a <strong>barred spiral galaxy</strong>, meaning it has a bright central bar shape surrounded by sweeping spiral arms.</p>
+          <br>
+          <p>When you look up on a clear, dark night, you can see the Milky Way as a faint band of light stretching across the sky. This is actually us looking along the flat disc of our own galaxy from the inside.</p>
+          <br>
+          <p>Our Solar System — the Sun, Earth, and all the other planets — sits about <strong>26,000 light-years from the galactic centre</strong>, tucked inside one of the smaller spiral arms called the <em>Orion Arm</em>.</p>
+        </div>
+
+        <figure class="mw-image-wrapper">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-0a-99.jpg/1200px-ESO-VLT-Laser-phot-0a-99.jpg"
+            alt="A sweeping photograph of the Milky Way galaxy band visible in the night sky above ESO's Paranal Observatory in Chile, with a green laser beam pointing towards the galactic centre"
+            loading="lazy"
+            width="600" height="400"
+          />
+          <figcaption class="mw-image-caption">The Milky Way from ESO's Paranal Observatory, Chile. Credit: ESO / Y. Beletsky (CC BY 4.0)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY FACTS CARDS -->
+  <section aria-labelledby="facts-title" style="background: linear-gradient(180deg, var(--space-black) 0%, var(--deep-navy) 100%); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">By the Numbers</p>
+      <h2 class="section-title" id="facts-title">Key <span class="gold">Facts</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="big-facts-grid" role="list" aria-label="Key facts about the Milky Way">
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">📏</div>
+          <div class="bfc-value">100,000 ly</div>
+          <div class="bfc-label">Diameter</div>
+          <p class="bfc-desc">The Milky Way stretches roughly 100,000 light-years from edge to edge — so vast that light would take 100,000 years to cross it.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">⭐</div>
+          <div class="bfc-value">200–400B</div>
+          <div class="bfc-label">Stars</div>
+          <p class="bfc-desc">Our galaxy contains between 200 and 400 billion stars. Our Sun is just one of them — a perfectly ordinary, middle-aged star.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🕳️</div>
+          <div class="bfc-value">4 million M☉</div>
+          <div class="bfc-label">Black Hole Mass</div>
+          <p class="bfc-desc">At the centre sits Sagittarius A*, a supermassive black hole with a mass 4 million times greater than our Sun.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🌀</div>
+          <div class="bfc-value">4 Arms</div>
+          <div class="bfc-label">Spiral Arms</div>
+          <p class="bfc-desc">The Milky Way has four main spiral arms: Perseus, Norma, Scutum-Centaurus, and Sagittarius. We live in a smaller spur called the Orion Arm.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">⏳</div>
+          <div class="bfc-value">13.6 Gyr</div>
+          <div class="bfc-label">Age</div>
+          <p class="bfc-desc">The Milky Way is approximately 13.6 billion years old — nearly as old as the Universe itself, which is about 13.8 billion years old.</p>
+        </article>
+        <article class="big-fact-card" role="listitem">
+          <div class="bfc-icon" aria-hidden="true">🔄</div>
+          <div class="bfc-value">225–250M yrs</div>
+          <div class="bfc-label">Galactic Year</div>
+          <p class="bfc-desc">It takes our Solar System about 225–250 million years to orbit the galactic centre once. This is called a cosmic year or galactic year.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section aria-labelledby="structure-title" style="border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Anatomy</p>
+      <h2 class="section-title" id="structure-title">Structure of the <span class="gold">Galaxy</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="structure-list" role="list" aria-label="Parts of the Milky Way">
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">01</div>
+          <div>
+            <h3>The Galactic Core</h3>
+            <p>The dense central region of the Milky Way, packed with older stars, gas, and dust. It glows brightly in infrared light. At its very centre is Sagittarius A*, a supermassive black hole.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">02</div>
+          <div>
+            <h3>The Central Bar</h3>
+            <p>The Milky Way has a thick bar of stars running through its centre, which is why it is called a <em>barred</em> spiral galaxy. This bar channels gas towards the centre, fuelling star formation.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">03</div>
+          <div>
+            <h3>The Spiral Arms</h3>
+            <p>Extending from the central bar are four main spiral arms containing most of the galaxy's young stars, nebulae, and star-forming regions. Our Sun lives in a smaller feature called the Orion Spur.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">04</div>
+          <div>
+            <h3>The Galactic Disc</h3>
+            <p>The flat, rotating disc of stars, gas, and dust that makes up the main body of the Milky Way. It is about 1,000 light-years thick, and our Solar System sits within it.</p>
+          </div>
+        </article>
+        <article class="structure-item" role="listitem">
+          <div class="si-num" aria-hidden="true">05</div>
+          <div>
+            <h3>The Galactic Halo</h3>
+            <p>A spherical region surrounding the disc, home to old stars called globular clusters and thought to contain most of the galaxy's mysterious dark matter.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section aria-labelledby="mw-video-title" style="background:var(--deep-navy); border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section">
+      <p class="section-label">Watch & Learn</p>
+      <h2 class="section-title" id="mw-video-title">The Milky Way <span class="gold">Explained</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <figure style="max-width:760px;">
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/0rHUDWjR5gg"
+            title="Kurzgesagt video: The Milky Way Explained — what is our galaxy and how big is it?"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"
+          ></iframe>
+        </div>
+        <figcaption style="margin-top:0.75rem; font-size:0.8rem; opacity:0.6;">Kurzgesagt – In a Nutshell: The Milky Way Explained</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NAV BUTTONS -->
+  <div class="page-nav-btns">
+    <a href="../index.html" class="btn btn-outline">← Back to Home</a>
+    <a href="planets.html" class="btn btn-primary">Explore the Planets →</a>
+  </div>
+
+</main>
+
+<footer role="contentinfo">
+  <p>🪐 <strong>BigPlanetarium</strong> — Bristol, UK</p>
+  <p style="margin-top:0.5rem;">Space is for everyone. Explore with curiosity.</p>
+</footer>
+
+<script src="../js/quiz.js" defer></script>
+<script>
+  function toggleNav(btn) {
+    const menu = document.getElementById('nav-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+
+</body>
+</html>
