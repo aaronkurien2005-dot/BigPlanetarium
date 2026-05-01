@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigPlanetarium – Explore the Milky Way</title>
+  <meta name="description" content="BigPlanetarium is a Bristol-based planetarium helping everyone explore and learn about the Milky Way and its planets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --space-black: #04060f;
+      --deep-navy: #060d1f;
+      --nebula-blue: #0a1840;
+      --star-white: #f0f4ff;
+      --cosmic-gold: #f5c842;
+      --nebula-pink: #e040a0;
+      --galaxy-teal: #00e5cc;
+      --planet-orange: #ff7b2e;
+      --font-display: 'Orbitron', monospace;
+      --font-body: 'DM Sans', sans-serif;
+      --transition: 0.35s ease;
+      --glow-gold: 0 0 16px rgba(245,200,66,0.55);
+      --glow-teal: 0 0 16px rgba(0,229,204,0.5);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--space-black);
+      color: var(--star-white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--cosmic-gold); text-decoration: underline; }
+    a:focus-visible {
+      outline: 3px solid var(--cosmic-gold);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    /* ===== SKIP LINK (Accessibility) ===== */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: var(--cosmic-gold);
+      color: var(--space-black);
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      z-index: 9999;
+      border-radius: 0 0 8px 0;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ===== STARS BACKGROUND ===== */
+    .stars-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .stars-bg::before, .stars-bg::after {
+      content: '';
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: white;
+      box-shadow:
+        10px 20px 0 #fff, 80px 150px 0 #fff8, 200px 40px 0 #fff,
+        320px 280px 0 #fff8, 450px 100px 0 #fff, 560px 320px 0 #fff8,
+        700px 80px 0 #fff, 820px 200px 0 #fff8, 950px 350px 0 #fff,
+        1100px 120px 0 #fff8, 1250px 280px 0 #fff, 1400px 60px 0 #fff8,
+        1550px 320px 0 #fff, 1700px 180px 0 #fff8, 180px 480px 0 #fff,
+        360px 540px 0 #fff8, 540px 420px 0 #fff, 720px 600px 0 #fff8,
+        900px 460px 0 #fff, 1080px 580px 0 #fff8, 1260px 440px 0 #fff,
+        1440px 520px 0 #fff8, 60px 700px 0 #fff, 240px 760px 0 #fff8,
+        420px 680px 0 #fff, 600px 800px 0 #fff8, 780px 720px 0 #fff,
+        960px 840px 0 #fff8, 1140px 700px 0 #fff, 1320px 780px 0 #fff8,
+        1500px 660px 0 #fff, 130px 900px 0 #fff8, 310px 960px 0 #fff,
+        490px 880px 0 #fff8, 670px 1020px 0 #fff, 850px 940px 0 #fff8,
+        1030px 1000px 0 #fff, 1210px 920px 0 #fff8, 1390px 1080px 0 #fff;
+      animation: twinkle 6s infinite alternate;
+    }
+    .stars-bg::after {
+      width: 1px; height: 1px;
+      box-shadow:
+        50px 90px 0 #aaa, 150px 30px 0 #ccc, 280px 200px 0 #aaa,
+        400px 60px 0 #ccc, 530px 280px 0 #aaa, 660px 140px 0 #ccc,
+        790px 320px 0 #aaa, 920px 60px 0 #ccc, 1050px 240px 0 #aaa,
+        1180px 380px 0 #ccc, 1310px 140px 0 #aaa, 1460px 260px 0 #ccc;
+      animation: twinkle 8s 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.4; } 100% { opacity: 1; }
+    }
+
+    /* ===== PAGE WRAPPER ===== */
+    .page { position: relative; z-index: 1; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(4, 6, 15, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245,200,66,0.18);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--cosmic-gold);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+    .nav-logo span { color: var(--galaxy-teal); }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--star-white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+      transition: color var(--transition), opacity var(--transition);
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      color: var(--cosmic-gold);
+      opacity: 1;
+      border-bottom-color: var(--cosmic-gold);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 2px solid var(--cosmic-gold);
+      color: var(--cosmic-gold);
+      font-size: 1.2rem;
+      padding: 0.3rem 0.6rem;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: var(--font-display);
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; gap: 1rem; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: rgba(4,6,15,0.97);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(245,200,66,0.18);
+      }
+      .nav-toggle { display: block; }
+    }
+
+    /* ===== SECTIONS LAYOUT ===== */
+    .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-full { padding: 5rem 0; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(10,24,64,0.9) 0%, transparent 70%);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--galaxy-teal);
+      border: 1px solid var(--galaxy-teal);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero-title .highlight { color: var(--cosmic-gold); }
+    .hero-title .highlight2 { color: var(--galaxy-teal); }
+    .hero-sub {
+      font-size: 1.15rem;
+      max-width: 580px;
+      opacity: 0.8;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1.1s 0.3s ease both;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn-primary {
+      background: var(--cosmic-gold);
+      color: var(--space-black);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--glow-gold);
+      color: var(--space-black);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--galaxy-teal);
+      border: 2px solid var(--galaxy-teal);
+    }
+    .btn-outline:hover, .btn-outline:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: var(--glow-teal);
+    }
+
+    /* Animated planet orbit */
+    .orbit-visual {
+      margin: 4rem auto 0;
+      width: 220px; height: 220px;
+      position: relative;
+      animation: fadeUp 1.2s 0.5s ease both;
+    }
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border: 1px dashed rgba(245,200,66,0.2);
+      border-radius: 50%;
+      animation: spin 12s linear infinite;
+    }
+    .orbit-dot {
+      position: absolute;
+      width: 14px; height: 14px;
+      background: var(--cosmic-gold);
+      border-radius: 50%;
+      top: -7px; left: calc(50% - 7px);
+      box-shadow: var(--glow-gold);
+    }
+    .orbit-center {
+      position: absolute;
+      inset: 30px;
+      background: radial-gradient(ellipse at 35% 35%, #6ab4ff, #1a3a80 60%, #050d1e);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(100,160,255,0.35);
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      color: var(--galaxy-teal);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title .gold { color: var(--cosmic-gold); }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--cosmic-gold), var(--nebula-pink));
+      margin: 1rem 0 2rem;
+      border-radius: 2px;
+    }
+
+    /* ===== MILKY WAY OVERVIEW ===== */
+    #milky-way {
+      background: linear-gradient(180deg, var(--space-black) 0%, var(--deep-navy) 100%);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .mw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (max-width: 700px) { .mw-grid { grid-template-columns: 1fr; } }
+    .mw-image-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .mw-image-wrapper img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(245,200,66,0.15);
+    }
+    .mw-image-caption {
+      font-size: 0.75rem;
+      color: rgba(240,244,255,0.5);
+      margin-top: 0.5rem;
+      font-style: italic;
+      text-align: center;
+    }
+    .fact-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 500px) { .fact-cards { grid-template-columns: 1fr; } }
+    .fact-card {
+      background: rgba(10,24,64,0.6);
+      border: 1px solid rgba(245,200,66,0.12);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .fact-card:hover {
+      border-color: rgba(245,200,66,0.4);
+      transform: translateY(-3px);
+    }
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--cosmic-gold);
+    }
+    .fact-label {
+      font-size: 0.78rem;
+      opacity: 0.65;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    #media {
+      background: var(--deep-navy);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,229,204,0.2);
+      box-shadow: 0 0 40px rgba(0,229,204,0.08);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 700px) { .video-grid { grid-template-columns: 1fr; } }
+
+    /* ===== PLANETS PAGE ===== */
+    #planets {
+      background: linear-gradient(180deg, var(--deep-navy) 0%, var(--space-black) 100%);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .planets-intro { max-width: 680px; margin-bottom: 3rem; }
+    .planet-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .planet-card {
+      background: rgba(10,24,64,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      text-align: center;
+    }
+    .planet-card:hover, .planet-card:focus-within {
+      border-color: var(--cosmic-gold);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    .planet-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .planet-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.06em;
+    }
+    .planet-card p { font-size: 0.82rem; opacity: 0.7; }
+    .planet-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.08em;
+      background: rgba(245,200,66,0.12);
+      color: var(--cosmic-gold);
+      border: 1px solid rgba(245,200,66,0.25);
+    }
+
+    /* ===== EARTH SPOTLIGHT ===== */
+    #earth-detail {
+      background: linear-gradient(135deg, #050d1e 0%, #0a1840 50%, #0d0a20 100%);
+      border-top: 3px solid var(--galaxy-teal);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .earth-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) { .earth-layout { grid-template-columns: 1fr; } }
+    .earth-visual {
+      position: relative;
+    }
+    .earth-sphere {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 30% 30%, #6af0ff 0%, #1a80b0 25%, #1455a0 50%, #0a2060 75%, #040d28 100%);
+      box-shadow: 0 0 60px rgba(100,200,255,0.25), inset -20px -10px 40px rgba(0,0,40,0.5);
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .earth-cloud {
+      position: absolute;
+      width: 180%; height: 180%;
+      top: -40%; left: -40%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cellipse cx='60' cy='80' rx='40' ry='12' fill='rgba(255,255,255,0.07)'/%3E%3Cellipse cx='140' cy='110' rx='35' ry='10' fill='rgba(255,255,255,0.05)'/%3E%3Cellipse cx='100' cy='50' rx='50' ry='14' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") center/cover;
+      animation: cloudSpin 30s linear infinite;
+      border-radius: 50%;
+    }
+    @keyframes cloudSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .earth-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .stat-pill {
+      background: rgba(0,229,204,0.07);
+      border: 1px solid rgba(0,229,204,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+    .stat-pill .val {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--galaxy-teal);
+    }
+    .stat-pill .lbl { font-size: 0.7rem; opacity: 0.6; margin-top: 0.15rem; }
+    .earth-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+    }
+    .earth-content h2 .teal { color: var(--galaxy-teal); }
+    .earth-content p { opacity: 0.8; margin-bottom: 1rem; }
+    .earth-fun-facts { margin-top: 2rem; }
+    .earth-fun-facts h3 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      color: var(--cosmic-gold);
+      margin-bottom: 1rem;
+    }
+    .fun-fact-list { list-style: none; }
+    .fun-fact-list li {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    .fun-fact-list li::before {
+      content: '★';
+      color: var(--cosmic-gold);
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* ===== INTERACTIVE QUIZ ===== */
+    #quiz {
+      background: var(--space-black);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .quiz-box {
+      background: rgba(10,24,64,0.5);
+      border: 1px solid rgba(0,229,204,0.15);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 680px;
+    }
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .quiz-option {
+      background: rgba(255,255,255,0.04);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--star-white);
+      font-family: var(--font-body);
+      transition: border-color var(--transition), background var(--transition);
+      width: 100%;
+    }
+    .quiz-option:hover, .quiz-option:focus-visible {
+      border-color: var(--cosmic-gold);
+      background: rgba(245,200,66,0.07);
+    }
+    .quiz-option.correct { border-color: var(--galaxy-teal); background: rgba(0,229,204,0.1); }
+    .quiz-option.wrong { border-color: var(--nebula-pink); background: rgba(224,64,160,0.08); }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: rgba(0,229,204,0.12); color: var(--galaxy-teal); border: 1px solid rgba(0,229,204,0.3); }
+    .quiz-feedback.wrong { background: rgba(224,64,160,0.1); color: #f080c0; border: 1px solid rgba(224,64,160,0.3); }
+    .quiz-score {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--cosmic-gold);
+      margin-bottom: 1rem;
+    }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cosmic-gold), var(--galaxy-teal));
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--deep-navy);
+      border-top: 1px solid rgba(245,200,66,0.1);
+      padding: 3rem 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      opacity: 0.65;
+      font-family: var(--font-display);
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--cosmic-gold); }
+
+    /* ===== ACCESSIBILITY: reduced motion ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ===== HIGH CONTRAST support ===== */
+    @media (forced-colors: active) {
+      .btn-primary { forced-color-adjust: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== SKIP LINK ===== -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ===== STARS ===== -->
+<div class="stars-bg" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nav-logo" aria-label="BigPlanetarium Home">Big<span>Planetarium</span></a>
+  <button class="nav-toggle" aria-controls="nav-menu" aria-expanded="false" onclick="toggleNav(this)">☰ Menu</button>
+  <ul class="nav-links" id="nav-menu" role="list">
+    <li><a href="#milky-way">Milky Way</a></li>
+    <li><a href="#planets">Planets</a></li>
+    <li><a href="#earth-detail">Earth</a></li>
+    <li><a href="#media">Videos</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<main id="main-content" class="page">
+
+  <!-- ===== HERO ===== -->
+  <section id="home" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <span class="hero-badge" aria-label="Bristol-based Planetarium">🪐 Bristol-Based Planetarium</span>
+    <h1 class="hero-title" id="hero-title">
+      Explore the<br>
+      <span class="highlight">Milky Way</span><br>
+      <span class="highlight2">Together</span>
+    </h1>
+    <p class="hero-sub">
+      Space is for everyone. Discover the wonders of our galaxy — its planets, its history, and its mysteries — in a way that is fun, clear, and welcoming to all.
+    </p>
+    <div class="btn-group">
+      <a href="#milky-way" class="btn btn-primary">Start Exploring</a>
+      <a href="#quiz" class="btn btn-outline">Take the Quiz</a>
+    </div>
+    <div class="orbit-visual" role="img" aria-label="Animated illustration of a planet orbiting a star">
+      <div class="orbit-ring" aria-hidden="true">
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit-center" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ===== MILKY WAY ===== -->
+  <section id="milky-way" aria-labelledby="mw-title">
+    <div class="section">
+      <p class="section-label">Our Home Galaxy</p>
+      <h2 class="section-title" id="mw-title">The <span class="gold">Milky Way</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="mw-grid">
+        <div>
+          <p>The Milky Way is a <strong>barred spiral galaxy</strong> — our cosmic home. It stretches roughly <strong>100,000 light-years</strong> across and contains between <strong>100–400 billion stars</strong>, including our own Sun.</p>
+          <br>
+          <p>Our Solar System sits about <strong>26,000 light-years</strong> from the galactic centre, in a quiet section called the <em>Orion Arm</em>. It takes our Sun approximately <strong>225–250 million years</strong> to orbit the galactic centre once — a journey called a <em>cosmic year</em>.</p>
+          <br>
+          <p>At the very heart of the Milky Way lurks a supermassive black hole called <strong>Sagittarius A*</strong>, with a mass about 4 million times that of the Sun.</p>
+
+          <div class="fact-cards" role="list" aria-label="Milky Way key facts">
+            <article class="fact-card" role="listitem">
+              <div class="fact-value" aria-label="100,000 light-years">100,000 ly</div>
+              <div class="fact-label">Diameter</div>
+            </article>
+            <article class="fact-card" role="listitem">
+              <div class="fact-value" aria-label="200 to 400 billion stars">200–400B</div>
+              <div class="fact-label">Estimated Stars</div>
+            </article>
+            <article class="fact-card" role="listitem">
+              <div class="fact-value" aria-label="4 million solar masses">4M M☉</div>
+              <div class="fact-label">Sagittarius A* Mass</div>
+            </article>
+            <article class="fact-card" role="listitem">
+              <div class="fact-value" aria-label="13.6 billion years old">13.6 Gyr</div>
+              <div class="fact-label">Estimated Age</div>
+            </article>
+          </div>
+        </div>
+
+        <figure class="mw-image-wrapper">
+          <!-- Real NASA embed via public src -->
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/ESO-VLT-Laser-phot-0a-99.jpg/1200px-ESO-VLT-Laser-phot-0a-99.jpg"
+            alt="A photograph of the Milky Way as seen from Earth — a dense band of stars and nebulae stretching across a dark night sky, taken at an observatory with a green laser pointing upwards"
+            loading="lazy"
+            width="600"
+            height="400"
+          />
+          <figcaption class="mw-image-caption">The Milky Way observed from ESO's Paranal Observatory, Chile. Credit: ESO / Y. Beletsky (CC BY 4.0)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLANETS OVERVIEW ===== -->
+  <section id="planets" aria-labelledby="planets-title">
+    <div class="section">
+      <p class="section-label">Solar System</p>
+      <h2 class="section-title" id="planets-title">The <span class="gold">Eight Planets</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="planets-intro">
+        <p>Our Solar System contains eight officially recognised planets orbiting the Sun. From the tiny, rocky worlds close to the Sun, to the gas and ice giants far out in the cold outer reaches — each one is unique.</p>
+      </div>
+
+      <div class="planet-cards-grid" role="list" aria-label="Planets of the Solar System">
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Mercury - closest planet to the Sun">
+          <div class="planet-icon" style="background: radial-gradient(#b8b0a8, #706860);" aria-hidden="true">☿</div>
+          <h3>Mercury</h3>
+          <p>The smallest and fastest planet — a year lasts just 88 Earth days.</p>
+          <span class="planet-tag">Rocky Planet</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Venus - hottest planet">
+          <div class="planet-icon" style="background: radial-gradient(#f5e0a0, #c8a030);" aria-hidden="true">♀</div>
+          <h3>Venus</h3>
+          <p>The hottest planet with a thick toxic atmosphere and surface temperatures of 465°C.</p>
+          <span class="planet-tag">Rocky Planet</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Earth - our home planet, the only known planet with life">
+          <div class="planet-icon" style="background: radial-gradient(#6af0ff, #1a7aaa, #0a3060);" aria-hidden="true">🌍</div>
+          <h3>Earth</h3>
+          <p>Our home — the only planet known to support life, with liquid water on its surface.</p>
+          <span class="planet-tag" style="background:rgba(0,229,204,0.12);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.25);">Our Home</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Mars - the red planet">
+          <div class="planet-icon" style="background: radial-gradient(#ff8855, #c03010);" aria-hidden="true">♂</div>
+          <h3>Mars</h3>
+          <p>The Red Planet — home to the tallest volcano in the Solar System, Olympus Mons.</p>
+          <span class="planet-tag">Rocky Planet</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Jupiter - the largest planet">
+          <div class="planet-icon" style="background: radial-gradient(#f0c880, #c0884000);" aria-hidden="true">♃</div>
+          <h3>Jupiter</h3>
+          <p>The giant of our Solar System — its famous Great Red Spot is a storm bigger than Earth.</p>
+          <span class="planet-tag" style="background:rgba(255,123,46,0.12);color:var(--planet-orange);border-color:rgba(255,123,46,0.25);">Gas Giant</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Saturn - known for its rings">
+          <div class="planet-icon" style="background: radial-gradient(#f5e0a0, #b09040);" aria-hidden="true">♄</div>
+          <h3>Saturn</h3>
+          <p>Known for its spectacular ring system made of ice and rock, visible from Earth.</p>
+          <span class="planet-tag" style="background:rgba(255,123,46,0.12);color:var(--planet-orange);border-color:rgba(255,123,46,0.25);">Gas Giant</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Uranus - ice giant that rotates on its side">
+          <div class="planet-icon" style="background: radial-gradient(#a0e8f0, #408090);" aria-hidden="true">⛢</div>
+          <h3>Uranus</h3>
+          <p>An ice giant that rotates on its side — its axis is tilted at an extreme 98 degrees.</p>
+          <span class="planet-tag" style="background:rgba(0,229,204,0.06);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.15);">Ice Giant</span>
+        </article>
+
+        <article class="planet-card" role="listitem" tabindex="0" aria-label="Neptune - the windiest planet">
+          <div class="planet-icon" style="background: radial-gradient(#6080f8, #2030a0);" aria-hidden="true">♆</div>
+          <h3>Neptune</h3>
+          <p>The windiest planet — its storms can reach speeds of over 2,000 km/h.</p>
+          <span class="planet-tag" style="background:rgba(0,229,204,0.06);color:var(--galaxy-teal);border-color:rgba(0,229,204,0.15);">Ice Giant</span>
+        </article>
+
+      </div>
+
+      <p style="opacity:0.6; font-size:0.85rem;">Scroll down to explore <strong style="color:var(--galaxy-teal);">Earth</strong> in more detail ↓</p>
+    </div>
+  </section>
+
+  <!-- ===== EARTH SPOTLIGHT ===== -->
+  <section id="earth-detail" aria-labelledby="earth-title">
+    <div class="section">
+      <div class="earth-layout">
+
+        <aside class="earth-visual" aria-label="Visual representation of Earth">
+          <div class="earth-sphere" role="img" aria-label="Illustrated sphere of Earth showing blue oceans and atmosphere">
+            <div class="earth-cloud" aria-hidden="true"></div>
+          </div>
+          <div class="earth-stats" role="list" aria-label="Earth statistics">
+            <div class="stat-pill" role="listitem">
+              <div class="val">12,742 km</div>
+              <div class="lbl">Diameter</div>
+            </div>
+            <div class="stat-pill" role="listitem">
+              <div class="val">365.25 days</div>
+              <div class="lbl">Year Length</div>
+            </div>
+            <div class="stat-pill" role="listitem">
+              <div class="val">1 Moon</div>
+              <div class="lbl">Natural Satellites</div>
+            </div>
+            <div class="stat-pill" role="listitem">
+              <div class="val">15°C avg</div>
+              <div class="lbl">Surface Temp</div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="earth-content">
+          <p class="section-label">Planet Spotlight</p>
+          <h2 id="earth-title"><span class="teal">Earth</span> — Our Blue Marble</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p>
+            Earth is the <strong>third planet from the Sun</strong> and the <strong>largest of the four rocky planets</strong>. It's the densest planet in the Solar System, and the only one known to have active plate tectonics, a large moon that stabilises its axial tilt, and — most importantly — <strong>life</strong>.
+          </p>
+          <p>
+            About <strong>71% of Earth's surface is covered with water</strong>, most of it in vast ocean basins. This liquid water, combined with the right atmospheric conditions, is what makes Earth uniquely suited for life.
+          </p>
+          <p>
+            Earth's atmosphere is made up of roughly <strong>78% nitrogen, 21% oxygen</strong>, and small amounts of other gases. This thin layer of air protects us from harmful solar radiation and keeps the planet warm through the natural greenhouse effect.
+          </p>
+
+          <figure>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/600px-The_Earth_seen_from_Apollo_17.jpg"
+              alt="The famous 'Blue Marble' photograph of Earth taken during the Apollo 17 mission in 1972, showing the full globe with swirling clouds, blue oceans and the African continent visible"
+              loading="lazy"
+              width="500"
+              height="500"
+              style="border-radius:12px; margin-top:1.5rem; border:1px solid rgba(0,229,204,0.15);"
+            />
+            <figcaption style="font-size:0.74rem; color:rgba(240,244,255,0.45); margin-top:0.4rem; font-style:italic;">
+              "The Blue Marble" — Apollo 17, 1972. Credit: NASA (Public Domain)
+            </figcaption>
+          </figure>
+
+          <div class="earth-fun-facts">
+            <h3>🌍 FUN FACTS</h3>
+            <ul class="fun-fact-list" aria-label="Fun facts about Earth">
+              <li>Earth is the only planet NOT named after a Roman or Greek god.</li>
+              <li>One day on Earth is actually 23 hours, 56 minutes — not exactly 24.</li>
+              <li>The Moon is slowly drifting away from Earth at about 3.8 cm per year.</li>
+              <li>Earth has a solid iron inner core and a liquid outer core that creates our magnetic field, protecting us from solar wind.</li>
+              <li>Mt Everest is tall, but Mauna Kea in Hawaii is the tallest mountain if measured from the ocean floor.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEOS ===== -->
+  <section id="media" aria-labelledby="media-title">
+    <div class="section">
+      <p class="section-label">Multimedia</p>
+      <h2 class="section-title" id="media-title">Watch &amp; <span class="gold">Learn</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="margin-bottom:2.5rem; opacity:0.75;">These videos will help you see and understand the scale, wonder, and science of our Solar System.</p>
+
+      <div class="video-grid">
+        <figure>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/libKVRa01L8"
+              title="NASA video: Our Solar System - a tour of the planets and the Sun"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <figcaption style="margin-top:0.75rem; font-size:0.8rem; opacity:0.6;">NASA: Tour of the Solar System</figcaption>
+        </figure>
+
+        <figure>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/0rHUDWjR5gg"
+              title="Video: The Milky Way explained - what is our galaxy and how big is it?"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <figcaption style="margin-top:0.75rem; font-size:0.8rem; opacity:0.6;">Kurzgesagt: The Milky Way Explained</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" aria-labelledby="quiz-title">
+    <div class="section">
+      <p class="section-label">Test Yourself</p>
+      <h2 class="section-title" id="quiz-title">Space <span class="gold">Quiz</span></h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p style="margin-bottom:2rem; opacity:0.75;">How much have you learned? Try our 5-question quiz!</p>
+
+      <div class="quiz-box" role="region" aria-label="Interactive space quiz" aria-live="polite">
+        <div class="quiz-score" id="quiz-score" aria-live="polite">Question 1 of 5</div>
+        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Quiz progress">
+          <div class="progress-fill" id="quiz-progress" style="width:0%"></div>
+        </div>
+        <p class="quiz-question" id="quiz-question" aria-live="polite"></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+        <div class="quiz-feedback" id="quiz-feedback" role="alert" aria-live="assertive"></div>
+        <button class="btn btn-primary" id="quiz-next" onclick="nextQuestion()" style="display:none">Next Question →</button>
+        <div id="quiz-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <p>🪐 <strong>BigPlanetarium</strong> — Bristol, UK</p>
+  <p style="margin-top:0.5rem;">Space is for everyone. Explore with curiosity.</p>
+  <p style="margin-top:0.5rem; font-size:0.72rem;">Images: ESO / NASA (Public Domain &amp; CC BY). Videos via YouTube.</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // ---- Nav Toggle (mobile) ----
+  function toggleNav(btn) {
+    const menu = document.getElementById('nav-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+
+  // ---- Quiz Data ----
+  const questions = [
+    {
+      q: "What shape is the Milky Way galaxy?",
+      options: ["Elliptical", "Irregular", "Barred Spiral", "Circular Disc"],
+      answer: 2,
+      explanation: "The Milky Way is a barred spiral galaxy — it has a central bar-shaped region and spiral arms extending outward."
+    },
+    {
+      q: "Approximately how many stars are in the Milky Way?",
+      options: ["Around 1 million", "Around 1 billion", "100 to 400 billion", "1 trillion"],
+      answer: 2,
+      explanation: "Scientists estimate the Milky Way contains between 100 and 400 billion stars — though the exact number is hard to count!"
+    },
+    {
+      q: "What is the name of the supermassive black hole at the centre of the Milky Way?",
+      options: ["Cygnus X-1", "Sagittarius A*", "M87*", "V616 Mon"],
+      answer: 1,
+      explanation: "Sagittarius A* is the supermassive black hole at the centre of our galaxy. It has a mass about 4 million times that of the Sun."
+    },
+    {
+      q: "Which planet in our Solar System has the most moons?",
+      options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+      answer: 1,
+      explanation: "As of recent discoveries, Saturn holds the record with over 140 confirmed moons — more than any other planet."
+    },
+    {
+      q: "What percentage of Earth's surface is covered by water?",
+      options: ["About 50%", "About 60%", "About 71%", "About 85%"],
+      answer: 2,
+      explanation: "Roughly 71% of Earth's surface is covered with water, which is why it appears blue when photographed from space."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function loadQuestion() {
+    const q = questions[current];
+    answered = false;
+    document.getElementById('quiz-question').textContent = q.q;
+    document.getElementById('quiz-score').textContent = `Question ${current + 1} of ${questions.length}`;
+    document.getElementById('quiz-progress').style.width = `${(current / questions.length) * 100}%`;
+    document.getElementById('quiz-next').style.display = 'none';
+    const fb = document.getElementById('quiz-feedback');
+    fb.className = 'quiz-feedback';
+    fb.textContent = '';
+
+    const opts = document.getElementById('quiz-options');
+    opts.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = opt;
+      btn.setAttribute('aria-label', `Option ${i + 1}: ${opt}`);
+      btn.onclick = () => selectAnswer(i, btn);
+      opts.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(index, btn) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const fb = document.getElementById('quiz-feedback');
+    const allBtns = document.querySelectorAll('.quiz-option');
+
+    allBtns.forEach(b => b.disabled = true);
+
+    if (index === q.answer) {
+      score++;
+      btn.classList.add('correct');
+      fb.textContent = '✅ Correct! ' + q.explanation;
+      fb.className = 'quiz-feedback show correct';
+    } else {
+      btn.classList.add('wrong');
+      allBtns[q.answer].classList.add('correct');
+      fb.textContent = '❌ Not quite! ' + q.explanation;
+      fb.className = 'quiz-feedback show wrong';
+    }
+
+    if (current < questions.length - 1) {
+      document.getElementById('quiz-next').style.display = 'inline-block';
+    } else {
+      showResult();
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    loadQuestion();
+  }
+
+  function showResult() {
+    const result = document.getElementById('quiz-result');
+    const pct = Math.round((score / questions.length) * 100);
+    document.getElementById('quiz-progress').style.width = '100%';
+    document.getElementById('quiz-next').style.display = 'none';
+    let msg = '';
+    if (pct === 100) msg = "🌟 Perfect score! You're a true space explorer!";
+    else if (pct >= 60) msg = "🚀 Great job! You know your stuff about space!";
+    else msg = "🌙 Good try! Have another read and try again!";
+
+    result.innerHTML = `
+      <div style="margin-top:1.5rem; padding:1.5rem; background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.25); border-radius:12px; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2.5rem; color:var(--cosmic-gold); font-weight:900;">${score}/${questions.length}</div>
+        <div style="font-size:0.9rem; margin:0.5rem 0 1rem; opacity:0.8;">${msg}</div>
+        <button class="btn btn-outline" onclick="restartQuiz()" aria-label="Restart the quiz from the beginning">Try Again</button>
+      </div>`;
+  }
+
+  function restartQuiz() {
+    current = 0;
+    score = 0;
+    document.getElementById('quiz-result').innerHTML = '';
+    loadQuestion();
+  }
+
+  // Init quiz
+  loadQuestion();
+</script>
+
+</body>
+</html>
